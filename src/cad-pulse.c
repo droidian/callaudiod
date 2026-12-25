@@ -1213,7 +1213,7 @@ static void set_input_port(pa_context *ctx, const pa_source_info *info, int eol,
 
     g_debug("active source port is '%s', target source port is '%s'", info->active_port->name, target_port);
 
-    if (strcmp(info->active_port->name, target_port) != 0) {
+    if (target_port && g_strcmp0(info->active_port->name, target_port) != 0) {
         g_debug("switching to target source port '%s'", target_port);
         op = pa_context_set_source_port_by_index(ctx, operation->pulse->source_id,
                                                  target_port,
